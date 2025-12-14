@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emotion Recognition - Nhận diện cảm xúc</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>😊 Emotion Recognition</h1>
+        <p class="subtitle">Nhận diện cảm xúc từ ảnh khuôn mặt</p>
+        <div class="header-nav">
+          <a href="/real-image" class="nav-button">📸 Ảnh thực tế</a>
+        </div>
+      </header>
+
+      <main>
+        <!-- Upload Section -->
+        <section class="upload-section">
+          <div class="upload-box" id="uploadBox">
+            <input type="file" id="imageInput" accept="image/*" hidden />
+            <div class="upload-area" id="uploadArea">
+              <svg
+                width="64"
+                height="64"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p class="upload-text">
+                Kéo thả ảnh vào đây hoặc
+                <span class="upload-link">chọn file</span>
+              </p>
+              <p class="upload-hint">
+                Hỗ trợ: PNG, JPG, JPEG, GIF, BMP (tối đa 16MB)
+              </p>
+            </div>
+            <div class="image-preview" id="imagePreview" style="display: none">
+              <img id="previewImage" src="" alt="Preview" />
+              <button class="remove-image" id="removeImage">×</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+          <p class="info-text">
+            ⚠️ Chỉ chấp nhận ảnh từ thư mục <strong>uploads/test</strong>
+          </p>
+          <p class="info-text" style="margin-top: 10px; font-size: 0.9rem">
+            Ảnh của bạn sẽ được phân tích bởi tất cả các models trong hệ thống
+            và so sánh để tìm model tốt nhất
+          </p>
+        </section>
+
+        <!-- Loading Section -->
+        <section
+          class="loading-section"
+          id="loadingSection"
+          style="display: none"
+        >
+          <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Đang phân tích ảnh với tất cả models...</p>
+            <p class="loading-detail" id="loadingDetail"></p>
+          </div>
+        </section>
+
+        <!-- Results Section -->
+        <section
+          class="results-section"
+          id="resultsSection"
+          style="display: none"
+        >
+          <!-- Best Model Comparison -->
+          <div class="comparison-section" id="comparisonSection">
+            <h2>🏆 Model dự đoán tốt nhất</h2>
+            <div class="best-model-card" id="bestModelCard">
+              <div class="best-model-header">
+                <span class="best-model-name" id="bestModelName">-</span>
+                <span class="best-model-badge">Tốt nhất</span>
+              </div>
+              <div class="best-model-result">
+                <span class="best-emotion" id="bestEmotion">-</span>
+                <span class="best-confidence" id="bestConfidence">-</span>
+              </div>
+              <div class="best-model-stats">
+                <div class="stat-item">
+                  <span class="stat-label">Độ tin cậy:</span>
+                  <span class="stat-value" id="bestConfidenceStat">-</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Điểm tổng hợp:</span>
+                  <span class="stat-value" id="bestScoreStat">-</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-label">Đồng thuận:</span>
+                  <span class="stat-value" id="bestAgreementStat">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- All Models Results -->
+          <div class="all-models-section">
+            <h2>📊 Kết quả dự đoán của các models</h2>
+            <p class="info-text" style="margin-bottom: 20px; font-size: 0.9rem; color: var(--text-secondary);">
+              Hiển thị kết quả dự đoán của từng model với cảm xúc và độ tin cậy
+            </p>
+            <div class="models-grid" id="modelsGrid"></div>
+          </div>
+        </section>
+
+        <!-- Error Section -->
+        <section class="error-section" id="errorSection" style="display: none">
+          <div class="error-message" id="errorMessage"></div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Powered by PyTorch & Flask</p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
